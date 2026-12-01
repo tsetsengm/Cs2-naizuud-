@@ -62,6 +62,7 @@ const NICKS = {
   "SHIFUU":             "LIGDEN",
   "MISHKA":             "MISHEEL",
   "MiKi19":             "MISHEEL",
+  "Ocean's 13":         "EEGII",
   "<3":                 "GORI",
   "DONK":               "ODKO",
   "SWEETYMOON":         "SARAA",
@@ -80,13 +81,14 @@ const SHOW_AS = {
 // Улирлын тойргийн тоо. Тойрог бүрт баг бүр бусад 3 багтай нэг удаа тоглоно → баг бүр 15 тоглолт, дараа нь финал.
 const ROUNDS = 5;
 
-// Тоглолт бүр. round = тойргийн дугаар (1-5) эсвэл "final". a/b = багийн нэр, sa/sb = оноо, side: "a" эсвэл "b".
+// Тоглолт (map) бүр. Тойрог автоматаар бодогдоно: хоёр баг хоорондоо n дахь удаагаа тоглож байвал n-р тойрог.
+// Нэг шөнө дараалан тоглосон map-ууд нэг тулаан (BO3) гэж тооцогдоно. Финалд round: "final" гэж бичнэ. a/b = багийн нэр, sa/sb = оноо, side: "a" эсвэл "b".
 // Нэг талын 3+ тоглогч нэг багийнх бол a/b-ийн оронд "Team <багийн нэр>" өөрөө гарна.
 // Баганын дараалал: нэр, side, K, D, A, DMG (нийт damage), Rating (HLTV 2.1), KAST %, Open kill, Trade kill,
 //                   Util (гранатын damage), Flash (сохолсон дайсан). ADR = DMG ÷ раунд (өөрөө бодогдоно).
 // Мэдэгдэхгүй тоог null гэж бичнэ.
 const MATCHES = [
-  { round: 1, date: "2026-11-25T22:18:47+08:00", map: "Nuke", a: "Team USUHUU", b: "Team UUGANAA", sa: 13, sb: 10, halves: "6:6 · 7:4", source: "xplay.gg",
+  { date: "2026-11-25T22:18:47+08:00", map: "Nuke", a: "Team USUHUU", b: "Team UUGANAA", sa: 13, sb: 10, halves: "6:6 · 7:4", source: "xplay.gg",
     players: [
       ["donk",               "a", 24, 15, 4, 2524, 1.48, 86, 1, 4, 302,  1],
       ["deggui jaal usukku", "a", 21, 19, 5, 2425, 1.44, 73, 6, 4,   0,  4],
@@ -99,7 +101,7 @@ const MATCHES = [
       ["Gori",               "b", 14, 20, 4, 1430, 0.75, 60, 2, 6,  16,  0],
       ["Tsenherayga💙",      "b",  8, 21, 6, 1145, 0.57, 78, 0, 2,  68,  2]
     ] },
-  { round: 1, date: "2026-11-25T21:39:39+08:00", map: "Ancient", a: "Team USUHUU", b: "Team UUGANAA", sa: 13, sb: 10, halves: "8:3 · 5:7", source: "xplay.gg",
+  { date: "2026-11-25T21:39:39+08:00", map: "Ancient", a: "Team USUHUU", b: "Team UUGANAA", sa: 13, sb: 10, halves: "8:3 · 5:7", source: "xplay.gg",
     players: [
       ["..!.. VeNoM (0)))",  "a", 26, 13, 1, 2318, 1.55, 78, 2, 2,  76,  7],
       ["deggui jaal usukku", "a", 20, 17, 1, 2174, 1.26, 65, 4, 1,   3,  2],
@@ -112,7 +114,7 @@ const MATCHES = [
       ["Gori",               "b", 11, 16, 3, 1414, 0.79, 52, 3, 0,  24, 19],
       ["BYWOO",              "b", 11, 15, 3, 1226, 0.78, 60, 0, 2,   0,  3]
     ] },
-  { round: 1, date: "2026-11-26T21:15:00+08:00", map: "Mirage", a: "Team JOEY", b: "Team UUGANAA", sa: 13, sb: 9, source: "xplay.gg",
+  { date: "2026-11-26T21:15:00+08:00", map: "Mirage", a: "Team JOEY", b: "Team UUGANAA", sa: 13, sb: 9, source: "xplay.gg",
     players: [
       ["Joey!",              "a", 21, 14, 2, 1976, 1.49, 86, 6, 5,   2,  1],
       ["21",                 "a", 21, 12, 2, 2362, 1.48, 81, 2, 5,  60,  5],
@@ -125,7 +127,7 @@ const MATCHES = [
       ["<3",                 "b", 10, 17, 2, 1390, 0.74, 59, 1, 0,  96,  3],
       ["Tsenherayga💙",      "b",  4, 16, 2,  486, 0.41, 54, 1, 1,   6,  4]
     ] },
-  { round: 1, date: "2026-11-26T21:58:00+08:00", map: "Ancient", a: "Team JOEY", b: "Team UUGANAA", sa: 13, sb: 6, source: "xplay.gg",
+  { date: "2026-11-26T21:58:00+08:00", map: "Ancient", a: "Team JOEY", b: "Team UUGANAA", sa: 13, sb: 6, source: "xplay.gg",
     players: [
       ["21",                 "a", 22, 12, 9, 2602, 1.74, 94, 2, 5, 148,  8],
       ["BBH",                "a", 15, 12, 8, 1891, 1.34, 84, 2, 2, 323,  2],
@@ -137,6 +139,110 @@ const MATCHES = [
       ["<3",                 "b", 10, 18, 5, 1147, 0.77, 63, 2, 1,   0,  3],
       ["ZUGA♠️♥️♣️♦",        "b", 10, 18, 2, 1220, 0.69, 52, 3, 1,  14, 10],
       ["Tsenherayga💙",      "b",  7, 16, 4,  931, 0.46, 47, 0, 3,  79,  2]
+    ] },
+  { date: "2026-11-26T23:50:00+08:00", map: "Nuke", a: "Team USUHUU", b: "Team JOEY", sa: 13, sb: 3, source: "xplay.gg",
+    players: [
+      ["donk",               "a", 20,  9, 0, 1994, 1.85, 81, 3, 2,  15,  0],
+      ["STM",                "a", 15,  7, 4, 1520, 1.44, 81, 0, 5,   4,  0],
+      ["deggui jaal usukku", "a", 15, 10, 2, 1379, 1.42, 75, 3, 2,   0,  1],
+      ["Sweetymoon",         "a", 11,  6, 2, 1072, 1.30, 93, 0, 2,   0,  1],
+      ["..!.. VeNoM (0)))",  "a", 10, 10, 5, 1184, 1.11, 75, 0, 1,  78,  6],
+      ["Joey!",              "b", 17, 14, 1, 1717, 1.45, 56, 5, 5,   0,  0],
+      ["21",                 "b", 12, 15, 3, 1439, 1.07, 75, 3, 2,   0,  0],
+      ["BBH",                "b",  8, 15, 2,  826, 0.59, 50, 1, 2,  45,  3],
+      ["Erdenee_6468",       "b",  4, 14, 1,  482, 0.28, 37, 1, 1,   0,  0],
+      ["MiKi19",             "b",  1, 13, 2,  342, 0.20, 43, 0, 0,   0,  2]
+    ] },
+  { date: "2026-11-27T00:18:34+08:00", map: "Dust2", a: "Team DAVKA", b: "Team UUGANAA", sa: 13, sb: 8, halves: "4:5 · 9:3", source: "xplay.gg",
+    players: [
+      ["VPN<<>",             "a", 24, 16, 8, 2455, 1.62, 76, 7, 2,  36,  3],
+      ["Ocean's 13",         "a", 17, 13, 7, 1902, 1.32, 76, 4, 1,   8, 16],
+      ["911",                "a", 18, 11, 4, 1868, 1.26, 66, 1, 1,  66,  7],
+      ["BRAZIL",             "a", 10, 12, 2,  958, 0.90, 61, 3, 1,   0,  7],
+      ["SHIFUU",             "a",  8, 10, 4, 1031, 0.87, 76, 1, 1,  57,  6],
+      ["BYWOO",              "b", 17, 14, 3, 1722, 1.21, 66, 2, 4, 160, 13],
+      ["ZUGA♠️♥️♣️♦",        "b", 13, 14, 6, 1930, 1.09, 71, 2, 2, 134, 12],
+      [".",                  "b", 18, 15, 3, 1859, 1.06, 57, 0, 3,  32,  2],
+      ["<3",                 "b",  7, 18, 5,  996, 0.50, 57, 1, 1,   0, 21],
+      ["Tsenherayga💙",      "b",  7, 16, 3,  883, 0.50, 52, 0, 2,  50,  1]
+    ] },
+  { date: "2026-11-27T00:49:01+08:00", map: "Ancient", a: "Team DAVKA", b: "Team UUGANAA", sa: 7, sb: 13, halves: "2:6 · 5:7", source: "xplay.gg",
+    players: [
+      ["VPN<<>",             "a", 17, 17, 5, 2102, 1.31, 69, 4, 2,  23,  5],
+      ["Ocean's 13",         "a", 15, 15, 1, 1473, 0.94, 69, 0, 4,  77,  4],
+      ["911",                "a", 10, 18, 3, 1480, 0.69, 55, 2, 0, 111, 10],
+      ["SHIFUU",             "a",  8, 16, 1, 1104, 0.55, 50, 0, 0,   0,  2],
+      ["BRAZIL",             "a",  5, 18, 2,  757, 0.25, 40, 0, 2,  39,  1],
+      [".",                  "b", 25, 12, 6, 2645, 1.76, 80, 2, 2, 135,  5],
+      ["<3",                 "b", 17, 15, 5, 1904, 1.46, 80, 5, 0,  52, 13],
+      ["BYWOO",              "b", 16,  7, 2, 1560, 1.34, 69, 1, 1,  37,  4],
+      ["ZUGA♠️♥️♣️♦",        "b", 17, 11, 5, 1442, 1.25, 75, 2, 3, 127,  6],
+      ["Tsenherayga💙",      "b",  8, 11, 4, 1218, 0.97, 69, 4, 0,  65,  0]
+    ] },
+  { date: "2026-11-27T01:28:39+08:00", map: "Mirage", a: "Team DAVKA", b: "Team UUGANAA", sa: 11, sb: 13, halves: "5:7 · 6:6", source: "xplay.gg",
+    players: [
+      ["VPN<<>",             "a", 25, 15, 5, 2476, 1.56, 79, 5, 5,  71,  0],
+      ["911",                "a", 22, 17, 3, 2057, 1.21, 70, 1, 3,  26, 12],
+      ["Ocean's 13",         "a", 19, 17, 2, 1577, 0.96, 58, 1, 4,  55,  8],
+      ["BRAZIL",             "a", 10, 19, 8, 1635, 0.82, 79, 2, 3, 101,  0],
+      ["SHIFUU",             "a",  3, 19, 5,  756, 0.30, 50, 0, 1,  67,  0],
+      [".",                  "b", 28, 18, 5, 2800, 1.67, 83, 6, 3, 133, 13],
+      ["ZUGA♠️♥️♣️♦",        "b", 23, 15, 4, 2665, 1.48, 87, 2, 5, 160,  7],
+      ["BYWOO",              "b", 14, 18, 4, 1667, 1.03, 70, 5, 1,   0,  3],
+      ["Tsenherayga💙",      "b", 11, 16, 3, 1216, 0.87, 70, 2, 2,  63,  5],
+      ["<3",                 "b", 11, 14, 1, 1114, 0.85, 66, 0, 1,   7, 13]
+    ] },
+  { date: "2026-11-29T15:59:00+08:00", map: "Cache", a: "Team DAVKA", b: "Team UUGANAA", sa: 13, sb: 9, source: "xplay.gg",
+    players: [
+      ["911",                "a", 23, 12, 4, 2200, 1.68, 81, 5, 4,  98, 16],
+      ["VPN<<>",             "a", 21, 17, 4, 2266, 1.37, 63, 5, 2,  55,  6],
+      ["InnerPeaceDinn",     "a", 19, 13,10, 2302, 1.36, 81, 2, 5, 128,  7],
+      ["BRAZIL",             "a", 13, 17, 5, 1362, 0.87, 77, 1, 4,   0,  6],
+      ["SHIFUU",             "a",  9, 17, 2,  811, 0.61, 68, 1, 1,  20,  1],
+      ["ZUGA♠️♥️♣️♦",        "b", 23, 19, 8, 2592, 1.35, 81, 0, 5, 183, 14],
+      [".",                  "b", 17, 19, 7, 1984, 1.14, 63, 6, 2,  14,  7],
+      ["BYWOO",              "b", 15, 15, 7, 1736, 1.11, 81, 2, 1,  33,  3],
+      ["Gori",               "b", 12, 17, 5, 1465, 0.78, 68, 0, 2,  42,  8],
+      ["Tsenherayga💙",      "b",  9, 15, 0,  748, 0.63, 63, 0, 3,  33,  0]
+    ] },
+  { date: "2026-11-29T16:38:00+08:00", map: "Nuke", a: "Team DAVKA", b: "Team UUGANAA", sa: 13, sb: 9, source: "xplay.gg",
+    players: [
+      ["911",                "a", 20, 12, 2, 1640, 1.31, 54, 3, 4,  26,  7],
+      ["SHIFUU",             "a", 16, 12, 3, 1972, 1.25, 77, 1, 1,   3,  1],
+      ["VPN<<>",             "a", 19, 17, 6, 2269, 1.20, 63, 1, 1, 117,  2],
+      ["InnerPeaceDinn",     "a", 13, 16, 7, 1648, 1.02, 72, 4, 1,  88,  5],
+      ["BRAZIL",             "a", 12, 14, 4, 1301, 0.87, 72, 0, 4,   6,  0],
+      ["BYWOO",              "b", 25, 16, 1, 2354, 1.54, 72, 4, 2,  34,  0],
+      [".",                  "b", 14, 16, 3, 1657, 0.95, 63, 2, 2,  14,  0],
+      ["Tsenherayga💙",      "b", 12, 16, 6, 1713, 0.88, 63, 1, 1,  55,  0],
+      ["ZUGA♠️♥️♣️♦",        "b", 11, 15, 2, 1296, 0.87, 59, 4, 1, 110,  1],
+      ["Gori",               "b",  7, 17, 5,  971, 0.57, 50, 2, 1,   9,  2]
+    ] },
+  { date: "2026-11-29T17:56:00+08:00", map: "Inferno", a: "Team UUGANAA", b: "Team JOEY", sa: 13, sb: 11, source: "xplay.gg",
+    players: [
+      ["ZUGA♠️♥️♣️♦",        "a", 29, 14, 4, 2426, 1.67, 79, 4, 3, 161, 10],
+      ["BYWOO",              "a", 24, 17,10, 2606, 1.47, 91, 3, 5, 292,  1],
+      [".",                  "a", 17, 16, 9, 1987, 1.17, 79, 2, 6, 348,  9],
+      ["Gori",               "a", 16, 16, 8, 1985, 1.16, 75, 4, 1, 182, 12],
+      ["Tsenherayga💙",      "a", 11, 17, 5, 1233, 0.75, 66, 1, 5, 242,  7],
+      ["Joey!",              "b", 20, 19, 5, 2224, 1.29, 83, 6, 4, 165, 12],
+      ["21",                 "b", 20, 22, 5, 2151, 1.12, 75, 3, 4, 133, 11],
+      ["Erdenee_6468",       "b", 18, 17, 3, 1665, 1.01, 58, 0, 4, 111,  4],
+      ["BBH",                "b", 11, 19, 6, 1283, 0.60, 54, 0, 3,  67,  6],
+      ["MiKi19",             "b", 11, 22, 6, 1467, 0.59, 58, 1, 3, 110,  2]
+    ] },
+  { date: "2026-11-29T18:37:00+08:00", map: "Nuke", a: "Team UUGANAA", b: "Team JOEY", sa: 16, sb: 14, source: "xplay.gg",
+    players: [
+      ["ZUGA♠️♥️♣️♦",        "a", 27, 20, 5, 2701, 1.28, 73, 3, 2,  87,  9],
+      [".",                  "a", 28, 21, 3, 2736, 1.23, 73, 2, 4,  56,  8],
+      ["Gori",               "a", 25, 20, 7, 2655, 1.18, 69, 2, 3, 161,  2],
+      ["BYWOO",              "a", 21, 19, 4, 2201, 1.12, 66, 6, 0,  54,  3],
+      ["Tsenherayga💙",      "a", 12, 21, 8, 1625, 0.72, 60, 0, 2,   0,  5],
+      ["21",                 "b", 36, 20, 3, 3504, 1.73, 69, 7, 7,  75,  2],
+      ["BBH",                "b", 23, 25, 7, 2987, 1.01, 63, 0, 4, 112,  2],
+      ["Joey!",              "b", 15, 25, 5, 1577, 0.83, 63, 7, 0,  50,  5],
+      ["Erdenee_6468",       "b", 15, 23, 7, 1924, 0.79, 69, 2, 4, 212,  3],
+      ["MiKi19",             "b", 11, 23, 5, 1391, 0.66, 69, 1, 2,  13,  1]
     ] }
 ];
 // ===================================
@@ -481,6 +587,23 @@ const games = MATCHES.map((m) => {
   return { ...m, rounds, ps, time: new Date(m.date), ta, tb, na: ta ? "Team " + ta.name : m.a, nb: tb ? "Team " + tb.name : m.b };
 }).sort((x, y) => y.time - x.time).map((g, i) => ({ ...g, id: "game-" + (MATCHES.length - i) }));
 
+// Тойрог: хоёр баг хоорондоо хэд дэх удаагаа тоглож байгаагаар. 6 цагаас бага зайтай map-ууд = нэг тулаан.
+const SERIES_GAP = 6 * 3600e3;
+{
+  const byPair = new Map();
+  [...games].sort((x, y) => x.time - y.time).forEach((g) => {
+    if (g.round === "final") { g.rd = "final"; g.sid = "final"; return; }
+    if (!g.ta || !g.tb) { g.rd = 0; g.sid = g.id; return; }
+    const key = [g.ta.name, g.tb.name].sort().join(" vs ");
+    const list = byPair.get(key) || [];
+    const last = list[list.length - 1];
+    if (last && g.time - last.end < SERIES_GAP) last.end = g.time;
+    else list.push({ end: g.time });
+    byPair.set(key, list);
+    g.rd = list.length; g.sid = key + " #" + list.length;
+  });
+}
+
 function aggregate() {
   const by = new Map();
   const add = (s, k, v) => { if (v != null) s[k] += v; };
@@ -604,8 +727,9 @@ function gameRow(g) {
   </details>`;
 }
 
-const roundOf = (g) => (g.round === "final" ? "final" : +g.round || 0);
-const roundCount = (r) => games.filter((g) => roundOf(g) === r).length;
+const roundOf = (g) => g.rd;
+// Тойрогт хэдэн тулаан (хоёр багийн уулзалт) болсон
+const roundCount = (r) => new Set(games.filter((g) => roundOf(g) === r).map((g) => g.sid)).size;
 
 function renderTrack() {
   const steps = Array.from({ length: ROUNDS }, (_, i) => i + 1);
@@ -616,7 +740,7 @@ function renderTrack() {
     return `<li class="${done ? "done" : ""}${r === cur ? " cur" : ""}" style="--p:${Math.min(n / PER_ROUND, 1) * 100}%">
       <b>${r}-р тойрог</b><small>${done ? "✓ Дууссан" : `${n} / ${PER_ROUND}`}</small></li>`;
   }).join("")}<li class="fin${cur === "final" ? " cur" : ""}${finalDone ? " done" : ""}" style="--p:${finalDone ? 100 : 0}%"><b>🏆 Финал</b><small>${finalDone ? "✓ Дууссан" : "Тойргуудын дараа"}</small></li></ol>
-    <p class="track-note">Нийт <b>${games.filter((g) => roundOf(g) !== "final").length} / ${PER_ROUND * ROUNDS}</b> тоглолт · баг бүр ${(TEAMS.length - 1) * ROUNDS} тоглолт · ${ROUNDS} тойрог → финал</p>`;
+    <p class="track-note">Нийт <b>${new Set(games.filter((g) => roundOf(g) && roundOf(g) !== "final").map((g) => g.sid)).size} / ${PER_ROUND * ROUNDS}</b> тулаан (${games.length} map) · тойрог бүрт баг бүр бусад ${TEAMS.length - 1} багтай нэг удаа · ${ROUNDS} тойрог → финал</p>`;
 }
 
 function renderFilter() {
@@ -637,7 +761,7 @@ function renderGames() {
   $("#games").innerHTML = keys.map((r) => {
     const rows = list.filter((g) => roundOf(g) === r);
     const label = r === "final" ? "🏆 Финал" : r ? `${r}-р тойрог` : "Бусад тоглолт";
-    const count = r && r !== "final" ? `${roundCount(r)} / ${PER_ROUND} тоглолт` : `${rows.length} тоглолт`;
+    const count = r && r !== "final" ? `${roundCount(r)} / ${PER_ROUND} тулаан · ${rows.length} map` : `${rows.length} map`;
     return `<section class="rd"><h4 class="rd-head"><span>${label}</span><span class="rd-n">${count}</span></h4>${rows.map(gameRow).join("")}</section>`;
   }).join("") || `<p class="lb-empty">${gameFilter ? "Энэ баг одоогоор тоглоогүй" : "Одоогоор тоглолт алга"}</p>`;
 }
