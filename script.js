@@ -245,6 +245,110 @@ const MATCHES = [
       ["Joey!",              "b", 15, 25, 5, 1577, 0.83, 63, 7, 0,  50,  5],
       ["Erdenee_6468",       "b", 15, 23, 7, 1924, 0.79, 69, 2, 4, 212,  3],
       ["MiKi19",             "b", 11, 23, 5, 1391, 0.66, 69, 1, 2,  13,  1]
+    ] },
+  { round: 2, date: null, map: "Ancient", a: "Team USUHUU", b: "Team JOEY", sa: 13, sb: 11, source: "xplay.gg",
+    players: [
+      ["STM"                 , "a",   26,  17,   5,2684,1.59,  79,   7,   2, 253,  18],
+      ["donk"                , "a",   17,  18,   8,2062,1.17,  79,   3,   4,   1,   5],
+      ["..!.. VeNoM (0)))"   , "a",   18,  19,   7,2034,1.07,  75,   3,   4,   6,   9],
+      ["Donkooriii"          , "a",   18,  19,   4,1635,0.95,  62,   1,   5,   2,   0],
+      ["Sweetymoon"          , "a",   12,  18,   8,1463,0.83,  70,   2,   2,  87,   8],
+      ["21"                  , "b",   30,  17,   8,3121,1.79,  79,   5,   7, 128,  13],
+      ["Joey!"               , "b",   19,  18,   4,2043,1.18,  75,   2,   4,  39,  11],
+      ["BBH"                 , "b",   19,  18,   4,1753,0.99,  66,   0,   2,  86,   1],
+      ["Erdenee_6468"        , "b",   10,  18,   8,1898,0.77,  62,   1,   1, 129,   2],
+      ["MiKi19"              , "b",   13,  20,   6,1239,0.75,  79,   0,   6,  91,   2]
+    ] },
+  { round: 2, date: null, map: "Inferno", a: "Team USUHUU", b: "Team JOEY", sa: 12, sb: 16, source: "xplay.gg",
+    players: [
+      ["donk"                , "a",   35,  20,   3,3369,1.62,  78,   1,   5,  53,   2],
+      ["..!.. VeNoM (0)))"   , "a",   24,  17,   6,2682,1.38,  64,   6,   3, 186,  12],
+      ["STM"                 , "a",   17,  20,   4,2150,1.01,  64,   5,   0, 119,   2],
+      ["Sweetymoon"          , "a",    6,  18,   8,1287, 0.6,  67,   0,   1,   7,  10],
+      ["Donkooriii"          , "a",   11,  20,   5,1310,0.59,  57,   0,   4,  41,   0],
+      ["21"                  , "b",   33,  16,   5,3576,1.81,  85,   6,   4, 318,  12],
+      ["Joey!"               , "b",   19,  23,  10,2490,1.11,  67,   7,   1, 137,   4],
+      ["Erdenee_6468"        , "b",   21,  17,   3,2125,1.07,  75,   0,   2, 135,   1],
+      ["BBH"                 , "b",   13,  22,   5,1377,0.63,  42,   3,   2, 250,   6],
+      ["MiKi19"              , "b",    8,  15,   2, 878,0.61,  64,   0,   1,  50,   4]
+    ] },
+  { round: 2, date: null, map: "Dust2", a: "Team USUHUU", b: "Team JOEY", sa: 13, sb: 6, source: "xplay.gg",
+    players: [
+      ["donk"                , "a",   21,   7,   5,2044,1.84,  84,   3,   0, 103,   2],
+      ["STM"                 , "a",   20,  13,   5,2226,1.59,  68,   5,   3, 138,   6],
+      ["Sweetymoon"          , "a",   12,  12,   3,1101,1.01,  68,   2,   3,  60,   3],
+      ["Donkooriii"          , "a",   11,   9,   4,1239,   1,  78,   0,   3,  35,   0],
+      ["..!.. VeNoM (0)))"   , "a",   11,  10,   3,1370,0.97,  73,   0,   3,  93,   7],
+      ["21"                  , "b",   13,  17,   8,1803,1.04,  78,   2,   1, 141,   3],
+      ["Joey!"               , "b",   14,  15,   0,1408,0.99,  57,   4,   2,   0,   5],
+      ["Erdenee_6468"        , "b",   10,  15,   2,1185,0.77,  57,   2,   1, 139,   2],
+      ["BBH"                 , "b",   10,  15,   0,1088,0.65,  47,   1,   2,   7,   0],
+      ["MiKi19"              , "b",    4,  13,   4, 759, 0.5,  57,   0,   0,  30,   1]
+    ] },
+  { round: 1, date: null, map: "Inferno", a: "Team USUHUU", b: "Team DAVKA", sa: 16, sb: 13, source: "xplay.gg",
+    players: [
+      ["donk"                , "a",   29,  20,   6,2972,1.55,  79,   8,   3, 203,   1],
+      ["STM"                 , "a",   24,  20,   7,2579,1.15,  72,   1,   6, 292,  15],
+      ["..!.. VeNoM (0)))"   , "a",   22,  19,   8,2381,1.13,  75,   2,   0, 362,  36],
+      ["deggui jaal usukku"  , "a",   18,  22,   6,2266,1.09,  68,   7,   1,   3,   8],
+      ["Sweetymoon"          , "a",   11,  13,   6,1298,0.87,  78,   0,   1,  39,   2],
+      ["VPN<<>"              , "b",   29,  21,   6,2999,1.35,  58,   5,   4,  10,   1],
+      ["InnerPeaceDinn"      , "b",   16,  23,  17,2658,0.95,  79,   1,   2, 334,  14],
+      ["911"                 , "b",   19,  23,   3,1877,0.92,  62,   3,   5,  86,  14],
+      ["BRAZIL"              , "b",   16,  18,   3,1548,0.79,  58,   1,   4,  96,   3],
+      ["SHIFUU"              , "b",   13,  21,   0,1340,0.63,  58,   1,   3,  88,   0]
+    ] },
+  { round: 1, date: null, map: "Nuke", a: "Team USUHUU", b: "Team DAVKA", sa: 13, sb: 5, source: "xplay.gg",
+    players: [
+      ["donk"                , "a",   22,   8,   2,2298,1.89,  72,   4,   1, 145,   1],
+      ["..!.. VeNoM (0)))"   , "a",   20,  10,   1,1714,1.51,  66,   1,   3,  83,   8],
+      ["deggui jaal usukku"  , "a",   15,  15,   5,1514,1.19,  77,   3,   3,   0,   0],
+      ["STM"                 , "a",   12,  12,   6,1457,1.09,  77,   2,   2,   9,   3],
+      ["Sweetymoon"          , "a",    4,  15,   6,1168,0.65,  72,   1,   2,   0,   0],
+      ["VPN<<>"              , "b",   13,  15,   3,1497,1.07,  77,   3,   0,   0,   0],
+      ["InnerPeaceDinn"      , "b",   14,  13,   1,1686,1.01,  61,   0,   3,  55,   4],
+      ["SHIFUU"              , "b",   11,  14,   2,1081,0.78,  66,   0,   4,  17,   0],
+      ["911"                 , "b",   10,  17,   4,1216,0.64,  50,   1,   2,   0,   9],
+      ["BRAZIL"              , "b",    9,  14,   0, 788,0.62,  50,   3,   1,   0,   1]
+    ] },
+  { round: 2, date: null, map: "Ancient", a: "Team DAVKA", b: "Team USUHUU", sa: 16, sb: 14, source: "xplay.gg",
+    players: [
+      ["911"                 , "a",   30,  21,  10,3481,1.59,  80,  10,   4, 116,  13],
+      ["VPN<<>"              , "a",   32,  19,   7,2860,1.43,  76,   1,   3,   6,   0],
+      ["InnerPeaceDinn"      , "a",   18,  18,   7,2290,   1,  63,   2,   1,  51,   6],
+      ["BRAZIL"              , "a",   13,  18,   5,1457,0.76,  63,   1,   0,  79,   5],
+      ["SHIFUU"              , "a",   11,  21,   7,1371,0.64,  63,   1,   2,  73,   2],
+      ["deggui jaal usukku"  , "b",   26,  25,  10,3037,1.32,  63,   9,   3,  39,   1],
+      ["STM"                 , "b",   26,  18,   4,2564,1.27,  73,   2,   2, 219,   6],
+      ["donk"                , "b",   23,  19,   6,2819, 1.2,  69,   2,   1, 154,   1],
+      ["..!.. VeNoM (0)))"   , "b",   13,  22,   7,1235, 0.7,  66,   2,   2, 214,  14],
+      ["Sweetymoon"          , "b",    9,  22,   6,1515,0.59,  56,   0,   2, 302,   7]
+    ] },
+  { round: 2, date: null, map: "Inferno", a: "Team USUHUU", b: "Team DAVKA", sa: 16, sb: 14, source: "xplay.gg",
+    players: [
+      ["STM"                 , "a",   30,  16,   5,2899,1.54,  86,   4,   3,  49,   5],
+      ["donk"                , "a",   24,  18,   5,2518,1.26,  73,   5,   2, 163,   2],
+      ["deggui jaal usukku"  , "a",   25,  26,   3,2890,1.24,  66,   9,   4,  57,   2],
+      ["..!.. VeNoM (0)))"   , "a",   26,  20,   2,2880,1.23,  66,   2,   4,  98,  19],
+      ["Sweetymoon"          , "a",    9,  17,   5,1257,0.69,  60,   0,   1,  56,   5],
+      ["911"                 , "b",   30,  23,   5,3001,1.34,  69,   4,   4,  40,  12],
+      ["VPN<<>"              , "b",   23,  22,   4,2199,1.05,  66,   3,   5,  32,   1],
+      ["InnerPeaceDinn"      , "b",   20,  22,   5,2446,0.97,  69,   2,   2, 113,  11],
+      ["BRAZIL"              , "b",   15,  24,   5,1840,0.68,  53,   0,   3, 146,   3],
+      ["SHIFUU"              , "b",    9,  23,   7,1311, 0.5,  53,   1,   2,  25,   0]
+    ] },
+  { round: 2, date: null, map: "Cache", a: "Team DAVKA", b: "Team USUHUU", sa: 13, sb: 7, source: "xplay.gg",
+    players: [
+      ["VPN<<>"              , "a",   29,  12,   8,3142,2.23,  94,   6,   1, 105,   2],
+      ["911"                 , "a",   15,  12,   9,1772,1.19,  75,   1,   1,  46,  10],
+      ["InnerPeaceDinn"      , "a",   13,  13,   3,1371,0.95,  64,   1,   1,  51,   4],
+      ["BRAZIL"              , "a",    9,  13,   5,1144,0.87,  64,   4,   2, 134,   1],
+      ["SHIFUU"              , "a",   12,  14,   2, 853,0.78,  64,   1,   3,   6,   0],
+      ["deggui jaal usukku"  , "b",   17,  16,   1,1677,1.22,  64,   4,   4,   0,   4],
+      ["STM"                 , "b",   16,  17,   4,2031,1.02,  69,   0,   3,  58,   1],
+      ["donk"                , "b",   13,  15,   2,1437,0.91,  60,   1,   4,   1,   2],
+      ["..!.. VeNoM (0)))"   , "b",    8,  15,   1,1097,0.69,  60,   1,   0,  79,   7],
+      ["Sweetymoon"          , "b",   10,  16,   2,1259,0.69,  50,   1,   2,  68,   4]
     ] }
 ];
 // ===================================
@@ -586,23 +690,31 @@ const games = MATCHES.map((m) => {
     return c >= 3 ? t : null;
   };
   const ta = sideTeam("a"), tb = sideTeam("b");
-  return { ...m, rounds, ps, time: new Date(m.date), ta, tb, na: ta ? "Team " + ta.name : m.a, nb: tb ? "Team " + tb.name : m.b };
-}).sort((x, y) => y.time - x.time).map((g, i) => ({ ...g, id: "game-" + (MATCHES.length - i) }));
+  return { ...m, rounds, ps, time: m.date ? new Date(m.date) : null, ta, tb, na: ta ? "Team " + ta.name : m.a, nb: tb ? "Team " + tb.name : m.b };
+}).sort((x, y) => (y.time || 0) - (x.time || 0)).map((g, i) => ({ ...g, id: "game-" + (MATCHES.length - i) }));
 
 // Тойрог: хоёр баг хоорондоо хэд дэх удаагаа тоглож байгаагаар. 6 цагаас бага зайтай map-ууд = нэг тулаан.
+// MATCHES-д round: N гэж бичсэн бол тэрийг шууд хэрэглэнэ (огноогүй тоглолтод).
 const SERIES_GAP = 6 * 3600e3;
 {
-  const byPair = new Map();
-  [...games].sort((x, y) => x.time - y.time).forEach((g) => {
-    if (g.round === "final") { g.rd = "final"; g.sid = "final"; return; }
-    if (!g.ta || !g.tb) { g.rd = 0; g.sid = g.id; return; }
-    const key = [g.ta.name, g.tb.name].sort().join(" vs ");
-    const list = byPair.get(key) || [];
-    const last = list[list.length - 1];
-    if (last && g.time - last.end < SERIES_GAP) last.end = g.time;
-    else list.push({ end: g.time });
-    byPair.set(key, list);
-    g.rd = list.length; g.sid = key + " #" + list.length;
+  const pairKey = (g) => [g.ta.name, g.tb.name].sort().join(" vs ");
+  const taken = new Map(); // хос → гараар өгсөн тойргууд
+  games.forEach((g) => {
+    if (g.round === "final") { g.rd = "final"; g.sid = "final"; }
+    else if (!g.ta || !g.tb) { g.rd = 0; g.sid = g.id; }
+    else if (g.round) {
+      g.rd = +g.round; g.sid = pairKey(g) + " #" + g.rd;
+      taken.set(pairKey(g), (taken.get(pairKey(g)) || new Set()).add(g.rd));
+    }
+  });
+  const state = new Map();
+  games.filter((g) => g.rd === undefined).sort((x, y) => (x.time || 0) - (y.time || 0)).forEach((g) => {
+    const key = pairKey(g), used = taken.get(key) || new Set();
+    const st = state.get(key) || { rd: 0, end: null };
+    if (st.end && g.time && g.time - st.end < SERIES_GAP) st.end = g.time;
+    else { do st.rd++; while (used.has(st.rd)); st.end = g.time; }
+    state.set(key, st);
+    g.rd = st.rd; g.sid = key + " #" + st.rd;
   });
 }
 
@@ -685,6 +797,7 @@ $("#lb").addEventListener("click", (e) => {
 // ---- Тоглолтууд ----
 const G_COLS = ["k", "d", "a", "pm", "dmg", "adr", "rating", "kast", "ok", "tk", "ud", "ef"];
 const ubTime = (d) => {
+  if (!d) return "Огноо —";
   const u = new Date(d.getTime() + 8 * 3600e3), p2 = (n) => String(n).padStart(2, "0");
   return `${u.getUTCFullYear()}.${p2(u.getUTCMonth() + 1)}.${p2(u.getUTCDate())} · ${p2(u.getUTCHours())}:${p2(u.getUTCMinutes())}`;
 };
