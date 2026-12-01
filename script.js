@@ -63,6 +63,8 @@ const NICKS = {
   "MISHKA":             "MISHEEL",
   "MiKi19":             "MISHEEL",
   "Ocean's 13":         "EEGII",
+  "InnerPeaceDinn":     "EEGII",
+  "InnerPeaceDinnerPlease": "EEGII",
   "<3":                 "GORI",
   "DONK":               "ODKO",
   "SWEETYMOON":         "SARAA",
